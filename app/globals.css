@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-tajawal), "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #c9a227 #f7f4ec;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #c9a227;
+  color: #12352d;
+}
+
+:focus-visible {
+  outline: 2px solid #1f7a53;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .price-table,
+  .price-table tbody,
+  .price-table tr,
+  .price-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .price-table tr {
+    margin: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 0.85rem;
+    background: #f7f4ec;
+  }
+
+  .price-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    text-align: right;
+  }
+
+  .price-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b978f;
+  }
+
+  .price-table td:last-child::before {
+    display: none;
+  }
+
+  .price-table td:last-child a {
+    width: 100%;
+    justify-content: center;
+  }
+}

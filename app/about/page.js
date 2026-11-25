@@ -1,0 +1,82 @@
+import CTA from "../components/CTA";
+import SectionHeading from "../components/SectionHeading";
+import { site } from "../siteConfig";
+
+export const metadata = {
+  title: "من نحن",
+  description:
+    "تعرّف على أبو حمزة: التزام بالجودة في الطباعة والخامات، وأسعار واضحة لكل منتجات التغليف.",
+};
+
+export default function AboutPage() {
+  return (
+    <main>
+      <section className="relative overflow-hidden bg-[#12352d] py-20">
+        <img
+          src="/images/cover.webp"
+          alt="ورشة طباعة وتغليف"
+          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          width={900}
+          height={900}
+        />
+        <div className="absolute inset-0 bg-[#12352d]/70" />
+        <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <span className="inline-block rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-xs font-bold text-[#e8d9b0]">
+            شكراً لثقتكم بنا
+          </span>
+          <h1 className="mt-6 text-4xl font-black text-white sm:text-5xl">
+            {site.name} لحلول التغليف
+          </h1>
+          <p className="mt-6 text-lg leading-9 text-white/75">{site.message}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <SectionHeading
+          eyebrow="قيمنا"
+          title="التزام واضح في كل طلب"
+          description="نحرص على أن تكون التجربة بسيطة: سعر معلوم، خامة جيدة، وطلب يصلك بسرعة."
+        />
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            ["جودة الطباعة", "طباعة دقيقة بألوان واضحة تعكس هوية علامتك التجارية."],
+            ["خامات موثوقة", "نختار الخامات بعناية لنضمن مظهراً ومتانة مناسبين للاستخدام اليومي."],
+            ["أسعار شفافة", "قائمة أسعار محدثة لعام 2026 بدون رسوم مخفية، مع توضيح أقل الكمية وتكلفة التجهيز."],
+          ].map(([title, text]) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-black/5 bg-white p-7 shadow-sm"
+            >
+              <h3 className="text-xl font-extrabold text-[#12352d]">{title}</h3>
+              <p className="mt-3 leading-8 text-[#6c7c72]">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-5 sm:flex-row sm:px-8">
+          <img
+            src="/images/paper-plain.webp"
+            alt="أكواب كرتون"
+            loading="lazy"
+            className="h-64 w-full rounded-2xl object-cover sm:w-96"
+            width={900}
+            height={900}
+          />
+          <div>
+            <h2 className="text-3xl font-black text-[#12352d] sm:text-4xl">
+              نستقبل طلباتك بكل سهولة
+            </h2>
+            <p className="mt-4 leading-8 text-[#6c7c72]">
+              فريق {site.name} بقيادة {site.contactName} جاهز لاستقبال استفساراتك
+              وطلباتك على مدار اليوم عبر واتساب. مقرنا في {site.address}.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <CTA />
+    </main>
+  );
+}
