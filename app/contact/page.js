@@ -1,7 +1,7 @@
 import { FaClock, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import RequestForm from "../components/RequestForm";
 import SectionHeading from "../components/SectionHeading";
-import { site, whatsappLink } from "../siteConfig";
+import { site, whatsappLinks } from "../siteConfig";
 
 export const metadata = {
   title: "تواصل معنا واطلب عبر واتساب",
@@ -11,20 +11,22 @@ export const metadata = {
 
 export default function ContactPage() {
   const contacts = [
-    {
-      icon: FaWhatsapp,
-      label: "واتساب الطلبات",
-      value: site.contactName,
-      href: whatsappLink(`مرحباً ${site.contactName}، أود تقديم طلب.`),
-      dir: "rtl",
-    },
-    {
+    ...whatsappLinks(`مرحباً ${site.contactName}، أود تقديم طلب.`).map(
+      (contact, index) => ({
+        icon: FaWhatsapp,
+        label: `واتساب ${index + 1}`,
+        value: contact.display,
+        href: contact.href,
+        dir: "ltr",
+      }),
+    ),
+    ...site.phones.map((phone, index) => ({
       icon: FaPhoneAlt,
-      label: "الهاتف",
-      value: site.phoneDisplay,
-      href: `tel:${site.phone}`,
+      label: `الهاتف ${index + 1}`,
+      value: phone.display,
+      href: `tel:${phone.number}`,
       dir: "ltr",
-    },
+    })),
     {
       icon: FaMapMarkerAlt,
       label: "العنوان",

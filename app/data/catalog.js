@@ -1,390 +1,222 @@
+const egp = (value) => `${value} ج.م`;
+
+const tierColumns = [
+  ["size", "الصنف"],
+  ["price", "الكرتونة"],
+  ["price10", "10 كراتين"],
+  ["price25", "25 كرتونة"],
+];
+
+const comingSoon = "السعر قريبًا";
+
+export const generalNotes = [
+  "تجهيزات الطباعة (السرير) تُنفذ مرة واحدة فقط بتكلفة ثابتة: اللون الواحد 1,500 ج.م، لونين 3,000 ج.م.",
+  "متاح الطباعة من أول كرتونة.",
+  "الطباعة بلونين تزيد 100 جنيه عن اللون الواحد في الكرتونة.",
+  "التصميم مجانًا.",
+  "متاح شحن لجميع المحافظات.",
+  "الطباعة أول مرة تستغرق 10 أيام، وبعد كده 4 أيام.",
+  "خدمة عملاء 24 ساعة.",
+  "الاسترجاع والاستبدال للمنتجات لو مش نفس الطلب المتفق عليه.",
+  "يتم دفع 50% عربون والباقي عند استلام الشغل.",
+  "متاح الدفع بكل الطرق الإلكترونية (إنستا باي، المحفظة...).",
+];
+
+const printingSetup = (category) => ({
+  id: `${category}-printing`,
+  title: "تجهيز الطباعة",
+  description: "تكلفة ثابتة تُدفع مرة واحدة فقط، ومتاح الطباعة من أول كرتونة.",
+  image: "/images/paper-plain.webp",
+  kind: "facts",
+  items: [
+    { label: "لون واحد", value: egp("1,500"), meta: "مرة واحدة فقط" },
+    { label: "لونين", value: egp("3,000"), meta: "مرة واحدة فقط" },
+    { label: "الطباعة بلونين في الكرتونة", value: "+100 ج.م", meta: "عن اللون الواحد" },
+  ],
+  notes: [],
+});
+
 export const catalog = {
   paper: {
     id: "paper",
-    title: "منتجات الأكواب الكرتونية",
-    short: "أكواب كرتون بجميع المقاسات والطباعات",
+    title: "الأكواب الورقية والبولات",
+    short: "أكواب وبولات ورقية بجميع المقاسات",
     description:
-      "من أكواب سادة إلى طباعة مخصصة ودبل وول، حلول تغليف عملية لكل مقهى ومطعم وعلامة تجارية.",
+      "من أكواب سادة إلى طباعة خاصة من أول كرتونة، مع بولات آيس كريم وشوربة وفشار.",
     image: "/images/paper-plain.webp",
     groups: [
       {
-        id: "plain",
-        title: "أكواب كرتون ابيض سادة",
-        description: "أكواب كرتون بيضاء سادة بجودة عالية ومقاسات متعددة.",
+        id: "paper-cups",
+        title: "أكواب ورقية",
+        description: "من أكواب سادة إلى طباعة خاصة من أول كرتونة.",
         image: "/images/paper-plain.webp",
         kind: "paper",
         tables: [
           {
+            columns: tierColumns,
             rows: [
-              { size: "4", price: "550 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "6.5", price: "650 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "7", price: "700 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "9", price: "750 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "8", price: "1000 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "8", price: "3000 ج.م", note: "1000 كوب دبل وول", grams: "—" },
-              { size: "12", price: "1200 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "12", price: "3250 ج.م", note: "1000 كوب دبل وول", grams: "—" },
-              { size: "16", price: "1700 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "20", price: "2900 ج.م", note: "1000 كوب", grams: "240" },
-            ],
-          },
-          {
-            rows: [
-              { size: "4", price: "700 ج.م", note: "1000 كوب", grams: "170" },
-              { size: "6.5", price: "750 ج.م", note: "1000 كوب", grams: "170" },
-              { size: "6.5", price: "1000 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "7", price: "800 ج.م", note: "1000 كوب", grams: "170" },
-              { size: "9", price: "850 ج.م", note: "1000 كوب", grams: "170" },
-              { size: "8", price: "1200 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "12", price: "1450 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "16", price: "1800 ج.م", note: "1000 كوب", grams: "240" },
-              { size: "20", price: "3000 ج.م", note: "1000 كوب", grams: "240" },
-            ],
-          },
-        ],
-        notes: [],
-      },
-      {
-        id: "special",
-        title: "أكواب كرتون طباعة خاصة",
-        description: "طباعة مخصصة بهويتك التجارية مع حد أدنى للكمية.",
-        image: "/images/paper-special.webp",
-        kind: "paper",
-        tables: [
-          {
-            rows: [
-              { size: "4", price: "700 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "6.5", price: "850 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "6.5", price: "1050 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "7", price: "900 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "9", price: "950 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "8", price: "1250 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "12", price: "1550 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "16", price: "1750 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "20", price: "2950 ج.م", note: "1000 كوب", grams: "240" },
+              { size: "4 كوب", price: egp("950"), price10: egp("7,500"), price25: egp("16,250") },
+              { size: "6.5 كوب", price: egp("1,050"), price10: egp("8,500"), price25: egp("19,000") },
+              { size: "7 كوب", price: egp("1,100"), price10: egp("9,000"), price25: egp("20,000") },
+              { size: "9 كوب", price: egp("1,150"), price10: egp("9,500"), price25: egp("21,250") },
+              { size: "8 كوب", price: egp("1,300"), price10: egp("11,000"), price25: egp("25,000") },
+              { size: "12 كوب", price: egp("1,550"), price10: egp("13,500"), price25: egp("31,250") },
+              { size: "16 كوب", price: egp("1,850"), price10: egp("16,500"), price25: egp("38,750") },
             ],
           },
         ],
         notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 3300 ج.م للون الواحد.",
-          "أقل كمية من 25 كرتونة إلى 30 كرتونة.",
+          "تجهيز الطباعة مرة واحدة فقط بتكلفة ثابتة: لون واحد 1,500 ج.م، لونين 3,000 ج.م.",
+          "متاح الطباعة من أول كرتونة.",
         ],
       },
       {
-        id: "direct",
-        title: "أكواب كرتون طباعة مباشرة لون واحد",
-        description: "طباعة مباشرة بلون واحد بأقل تكلفة تجهيز.",
-        image: "/images/paper-direct.webp",
+        id: "bowls",
+        title: "بولة آيس كريم وشوربة وفشار",
+        description: "بولات آيس كريم وشوربة وفشار بجميع المقاسات.",
+        image: "/images/paper-plain.webp",
         kind: "paper",
         tables: [
           {
+            columns: tierColumns,
             rows: [
-              { size: "4", price: "1000 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "6.5", price: "1200 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "7", price: "1200 ج.م", note: "1000 كوب", grams: "190" },
-              { size: "8", price: "1500 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "8", price: "1800 ج.م", note: "500 كوب دبل وول", grams: "—" },
-              { size: "12", price: "1750 ج.م", note: "1000 كوب", grams: "210" },
-              { size: "12", price: "2200 ج.م", note: "500 كوب دبل وول", grams: "—" },
-              { size: "16", price: "2200 ج.م", note: "1000 كوب", grams: "240" },
-              { size: "20", price: "2500 ج.م", note: "1000 كوب", grams: "240" },
+              { size: "1 بولة آيس كريم", price: egp("1,050"), price10: egp("8,500"), price25: egp("18,750") },
+              { size: "2 بولة آيس كريم", price: egp("1,350"), price10: egp("11,500"), price25: egp("26,250") },
+              { size: "3 بولة آيس كريم", price: egp("1,550"), price10: egp("13,500"), price25: egp("31,250") },
+              { size: "390 شوربة", price: egp("1,800"), price10: egp("16,000"), price25: egp("37,500") },
+              { size: "520 شوربة", price: egp("1,900"), price10: egp("17,000"), price25: egp("40,000") },
+              { size: "فشار", price: egp("2,350"), price10: egp("21,500"), price25: egp("51,250") },
             ],
           },
         ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م.",
-        ],
+        notes: ["متاح الطباعة من أول كرتونة."],
       },
-      {
-        id: "sleeve",
-        title: "أكواب كرتون طباعة دبل وول لف يدوي سلوفان",
-        description: "دبل وول بلف يدوي سلوفان لعزل أفضل وحماية أعلى.",
-        image: "/images/paper-sleeve.webp",
-        kind: "paper",
-        tables: [
-          {
-            rows: [
-              { size: "4", price: "2100 ج.م", note: "1000 كوب", grams: "190+250" },
-              { size: "6.5", price: "2400 ج.م", note: "1000 كوب", grams: "190+250" },
-              { size: "7", price: "2400 ج.م", note: "1000 كوب", grams: "190+250" },
-              { size: "8", price: "3000 ج.م", note: "1000 كوب", grams: "210+250" },
-              { size: "12", price: "3300 ج.م", note: "1000 كوب", grams: "210+250" },
-              { size: "16", price: "3600 ج.م", note: "1000 كوب", grams: "240+250" },
-              { size: "20", price: "4000 ج.م", note: "1000 كوب", grams: "240+250" },
-            ],
-          },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م.",
-          "أقل كمية 2 كرتونة.",
-        ],
-      },
-      {
-        id: "ultrasonic",
-        title: "أكواب كرتون دبل وول بكعب تقفيل مكن الترا سونيك بالكامل",
-        description: "تقفيل أولتراسونيك كامل بكعب مقوى لأعلى درجات المتانة.",
-        image: "/images/paper-ultrasonic.webp",
-        kind: "paper",
-        tables: [
-          {
-            rows: [
-              { size: "8", price: "3000 ج.م", note: "1000 كوب", grams: "210+240" },
-              { size: "12", price: "3500 ج.م", note: "1000 كوب", grams: "210+240" },
-              { size: "16", price: "4000 ج.م", note: "1000 كوب", grams: "240+240" },
-            ],
-          },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 2000 ج.م.",
-          "أقل كمية 5 كرتونة.",
-        ],
-      },
+      printingSetup("paper"),
     ],
   },
   plastic: {
     id: "plastic",
-    title: "منتجات الأكواب البلاستيكية",
-    short: "أكواب وأغطية بلاستيك بكل المقاسات",
+    title: "الأكواب والكانزات البلاستيكية",
+    short: "أكواب كانزات وأغطية بلاستيك",
     description:
-      "أكواب بلاستيك عادي وسمارت، طباعة لون واحد، كانزات، وأغطية بجميع الأنواع والألوان.",
+      "أكواب بلاستيك بالغطاء، كانزات، وأغطية للأكواب الكرتون بجميع المقاسات.",
     image: "/images/plastic-plain.webp",
     groups: [
       {
-        id: "plastic-plain",
-        title: "أكواب بلاستيك عادي او سمارت لون واحد",
-        description: "أكواب بلاستيك خفيفة وعملية للاستخدام اليومي.",
+        id: "plastic-cups",
+        title: "أكواب بلاستيك",
+        description: "أكواب يوشيب بالغطاء وأكواب عصير اليوسف وحكيم.",
         image: "/images/plastic-plain.webp",
         kind: "plastic",
         tables: [
           {
+            columns: tierColumns,
             rows: [
-              { size: "10", price: "1700 ج.م", note: "1000 كوب" },
-              { size: "12", price: "1800 ج.م", note: "1000 كوب" },
-              { size: "14", price: "1900 ج.م", note: "1000 كوب" },
-              { size: "16", price: "2000 ج.م", note: "1000 كوب" },
-              { size: "18", price: "2100 ج.م", note: "1000 كوب" },
-              { size: "20", price: "2300 ج.م", note: "1000 كوب" },
-              { size: "—", price: "650 ج.م", note: "غطاء بومبية او فلات" },
+              { size: "12 كوب يوشيب بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
+              { size: "14 كوب يوشيب بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
+              { size: "16 كوب يوشيب", price: comingSoon, price10: comingSoon, price25: comingSoon },
+              { size: "250 كوب عصير اليوسف", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
+              { size: "250 كوب عصير حكيم", price: egp("920"), price10: egp("7,200"), price25: egp("15,500") },
             ],
           },
         ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م.",
-        ],
-      },
-      {
-        id: "plastic-u",
-        title: "أكواب بلاستيك (U Shape) طباعة لون واحد",
-        description: "تصميم U Shape مميز مع طباعة لون واحد.",
-        image: "/images/plastic-u.webp",
-        kind: "plastic",
-        tables: [
-          {
-            rows: [
-              { size: "12", price: "2200 ج.م", note: "1000 كوب" },
-              { size: "14", price: "2400 ج.م", note: "1000 كوب" },
-              { size: "16", price: "2600 ج.م", note: "1000 كوب" },
-              { size: "—", price: "700 ج.م", note: "غطاء يوشيب اسود او شفاف" },
-            ],
-          },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م.",
-        ],
+        notes: ["متاح طباعة أي نوع كوب عصير، عادي أو تورنيدو، ومتاح الطباعة من أول كرتونة."],
       },
       {
         id: "cans",
-        title: "كانزات بلاستك طباعة لون واحد",
-        description: "كانزات بلاستيك بالغطاء شامل وبأحجام متعددة.",
+        title: "كانزات",
+        description: "كانزات بلاستيك بجميع الأحجام، الأسعار قريبًا.",
         image: "/images/plastic-can.webp",
         kind: "plastic",
         tables: [
           {
+            columns: [
+              ["size", "الصنف"],
+              ["p500", "500 عدد"],
+              ["p1000", "1000 عدد"],
+              ["p10000", "10000 عدد"],
+            ],
             rows: [
-              { size: "330", price: "17 ج.م", note: "الغطاء شامل" },
-              { size: "400", price: "18 ج.م", note: "الغطاء شامل" },
-              { size: "500", price: "19 ج.م", note: "الغطاء شامل" },
+              { size: "300 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
+              { size: "330 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
+              { size: "500 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
             ],
           },
         ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م.",
-          "أقل كمية 300 قطعة.",
-        ],
+        notes: [],
       },
       {
-        id: "lid-normal",
-        title: "غطاء بلاستيك عادي للاكواب الكرتون",
-        description: "أغطية بلاستيك عادية تناسب أكواب الكرتون.",
+        id: "lids",
+        title: "غطاء بلاستيك للأكواب الكرتون",
+        description: "أغطية بلاستيك تناسب أكواب الكرتون بجميع المقاسات.",
         image: "/images/lid-normal.webp",
         kind: "plastic",
         tables: [
           {
+            columns: [
+              ["size", "الصنف"],
+              ["count", "العدد"],
+              ["price", "السعر"],
+            ],
             rows: [
-              { size: "4", price: "1000 ج.م", note: "2000 قطعة" },
-              { size: "8", price: "1000 ج.م", note: "1000 قطعة" },
-              { size: "12", price: "1200 ج.م", note: "1000 قطعة" },
+              { size: "غطاء 4", count: "2,000", price: egp("900") },
+              { size: "غطاء 8", count: "720", price: egp("1,000") },
+              { size: "غطاء 12", count: "800", price: egp("1,000") },
             ],
           },
         ],
-        notes: [],
+        notes: ["في حال طلب اللون الأبيض السعر بيزيد 10 جنيه."],
       },
-      {
-        id: "lid-pp",
-        title: "غطاء بلاستيك PP للاكواب الكرتون",
-        description: "أغطية PP متينة ومتوفرة بعدة ألوان.",
-        image: "/images/lid-pp.webp",
-        kind: "plastic",
-        tables: [
-          {
-            rows: [
-              { size: "8", price: "2200 ج.م", note: "1000 قطعة" },
-              { size: "12", price: "2500 ج.م", note: "1000 قطعة" },
-            ],
-          },
-        ],
-        notes: ["الألوان المتاحة (ابيض - اسود - شفاف)"],
-      },
-      {
-        id: "lid-vip",
-        title: "غطاء بلاستيك VIP للاكواب الكرتون",
-        description: "أغطية VIP بتشطيب مميز لأكواب الكرتون.",
-        image: "/images/lid-vip.webp",
-        kind: "plastic",
-        tables: [
-          {
-            rows: [
-              { size: "8", price: "1800 ج.م", note: "500 قطعة" },
-              { size: "12", price: "1900 ج.م", note: "500 قطعة" },
-            ],
-          },
-        ],
-        notes: ["الألوان المتاحة (ابيض - اسود - شفاف)"],
-      },
+      printingSetup("plastic"),
     ],
   },
   extras: {
     id: "extras",
-    title: "مستلزمات التغليف والاستهلاك",
-    short: "ستلير، شاليموه، مناديل، كوستر، هولدر وسكر",
-    description:
-      "كل ما تحتاجه بجانب مشروبك: أكياس، مناديل، كوستر، هولدر وسكر بأسعار الجملة.",
+    title: "مستلزمات التغليف",
+    short: "استيكر خشب وبلاستيك وكوستر",
+    description: "استيكر خشب مستورد، استيكر بلاستيك، وكوستر بأسعار الجملة.",
     image: "/images/sterile.webp",
     groups: [
       {
-        id: "sterile",
-        title: "ستلير",
-        description: "أكياس ستلير للطباعة والتغليف.",
+        id: "wood-sticker",
+        title: "استيكر خشب مستورد",
+        description: "كيس وزن كيلو، وأقل كمية للطباعة 10 أكياس.",
         image: "/images/sterile.webp",
         kind: "facts",
         items: [
-          { label: "سعر 1,000 كيس", value: "350 جنية" },
-          { label: "أقل كمية للطباعة", value: "30,000" },
-          { label: "سعر 1,000 كيس مطبوع", value: "550 جنية" },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م للون الواحد.",
-        ],
-      },
-      {
-        id: "shalimoh",
-        title: "شاليموه",
-        description: "شاليموه مغلف ومطبوع بجودة عالية.",
-        image: "/images/shalimoh.webp",
-        kind: "facts",
-        items: [
-          { label: "سعر 1,000 كيس شاليموه مغلف", value: "550 جنية" },
-          { label: "أقل كمية من الشاليموه المطبوع", value: "20,000" },
-          { label: "سعر 1,000 قطعة مطبوعة", value: "550 جنية" },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 650 ج.م للون الواحد.",
-        ],
-      },
-      {
-        id: "napkins",
-        title: "مناديل",
-        description: "مناديل ورقية بمقاسين وأسعار الجملة.",
-        image: "/images/napkins.webp",
-        kind: "facts",
-        items: [
-          {
-            label: "منديل 1 - مقاس 20 طبقة",
-            value: "5,500 جنية",
-            meta: "أقل كمية 20,000",
-          },
-          {
-            label: "منديل 2 - مقاس 30×30 طبقة",
-            value: "5,000 جنية",
-            meta: "أقل كمية 10,000",
-          },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م للون الواحد.",
-        ],
-      },
-      {
-        id: "coaster",
-        title: "كوستر",
-        description: "كوستر ورقي مطبوع بلون واحد أو لونين.",
-        image: "/images/coaster.webp",
-        kind: "facts",
-        items: [
-          { label: "كوستر لون 1", value: "4,500 جنية", meta: "أقل كمية 20,000" },
-          { label: "كوستر لون 2", value: "9,000 جنية", meta: "أقل كمية 40,000" },
-        ],
-        notes: [
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 750 ج.م للون الواحد.",
-        ],
-      },
-      {
-        id: "holder",
-        title: "هولدر عادي - علبة - شنطة",
-        description: "هولدرات بأشكالها المختلفة وبأقل كميات مرنة.",
-        image: "/images/holder-1.webp",
-        kind: "facts",
-        items: [
-          { label: "هولدر عادي 2 عين", value: "2,5 جنية", meta: "أقل كمية 400 قطعة" },
-          { label: "هولدر عادي 4 عين", value: "3,5 جنية", meta: "أقل كمية 200 قطعة" },
-          {
-            label: "هولدر علبة 2 عين",
-            value: "5,5 جنية",
-            meta: "أقل كمية 2,000 قطعة من المقاس الواحد",
-          },
-          {
-            label: "هولدر علبة 4 عين",
-            value: "6,5 جنية",
-            meta: "أقل كمية 2,000 قطعة من المقاس الواحد",
-          },
-          {
-            label: "هولدر علبة 2 عين - مقاس إضافي",
-            value: "7 جنية",
-            meta: "أقل كمية 2,000 قطعة",
-          },
+          { label: "سعر الكيس", value: egp("140"), meta: "كيس وزن كيلو" },
+          { label: "أقل كمية للطباعة", value: "10 أكياس", meta: "طباعة مخصصة" },
+          { label: "تجهيزات الطباعة", value: egp("2,100"), meta: "مرة واحدة فقط" },
         ],
         notes: [],
       },
       {
-        id: "sugar",
-        title: "السكر ابيض - بني - دايت",
-        description: "سكر أبيض وبني ودايت بأسعار الكرتونة والكيلو.",
-        image: "/images/sugar.webp",
+        id: "plastic-sticker",
+        title: "استيكر بلاستيك",
+        description: "كيس، وأقل كمية للطباعة 20 كيس.",
+        image: "/images/plastic-plain.webp",
         kind: "facts",
         items: [
-          { label: "الكرتونة بـ 10 كيلو", value: "650 جنية", meta: "السكر الأبيض" },
-          {
-            label: "الكرتونة بـ 10 كيلو مربع",
-            value: "750 جنية",
-            meta: "السكر الأبيض",
-          },
-          { label: "الكرتونة بـ 10 كيلو", value: "800 جنية", meta: "السكر البني" },
-          { label: "الكيلو", value: "800 جنية", meta: "السكر الدايت" },
+          { label: "سعر الكيس", value: egp("60"), meta: "كيس" },
+          { label: "أقل كمية للطباعة", value: "20 كيس", meta: "طباعة مخصصة" },
+          { label: "تجهيزات الطباعة", value: egp("2,000"), meta: "مرة واحدة فقط" },
         ],
-        notes: [
-          "أقل كمية في الطباعة: لون 1 = 10 كرتونة، لون 2 = 15 كرتونة.",
-          "تجهيزات الطباعة تُنفذ مرة واحدة فقط بتكلفة ثابتة قدرها 650 ج.م للون الواحد.",
-        ],
+        notes: [],
       },
+      {
+        id: "coaster",
+        title: "كوستر",
+        description: "كوستر ورقي للطباعة، الأسعار قريبًا.",
+        image: "/images/coaster.webp",
+        kind: "facts",
+        items: [
+          { label: "سعر الكيس", value: comingSoon, meta: "كيس" },
+          { label: "أقل كمية للطباعة", value: comingSoon, meta: "طباعة مخصصة" },
+          { label: "تجهيزات الطباعة", value: comingSoon, meta: "مرة واحدة فقط" },
+        ],
+        notes: [],
+      },
+      printingSetup("extras"),
     ],
   },
 };

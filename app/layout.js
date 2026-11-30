@@ -33,16 +33,17 @@ export const metadata = {
     siteName: site.name,
     title: `${site.name} | قائمة أسعار منتجات التغليف ${site.year}`,
     description: site.description,
-    images: [{ url: "/images/cover.webp", width: 900, height: 900, alt: site.name }],
+    images: [{ url: "/images/og.webp", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | قائمة أسعار منتجات التغليف ${site.year}`,
     description: site.description,
-    images: ["/images/cover.webp"],
+    images: [{ url: "/images/og.webp", width: 1200, height: 630, alt: site.name }],
   },
   icons: {
     icon: "/icon.webp",
+    shortcut: "/icon.webp",
     apple: "/icon.webp",
   },
   category: "business",
@@ -54,18 +55,28 @@ const structuredData = {
   name: site.name,
   description: site.description,
   telephone: site.phone,
-  image: `${siteUrl}/images/cover.webp`,
+  image: `${siteUrl}/images/og.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address,
+    addressLocality: "المنزلة",
+    addressRegion: "محافظة دمياط",
     addressCountry: "EG",
   },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: `+20${site.whatsapp}`,
-    contactType: "customer service",
-    availableLanguage: ["Arabic"],
-  },
+  contactPoint: [
+    ...site.phones.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: `+20${phone.number}`,
+      contactType: "customer service",
+      availableLanguage: ["Arabic"],
+    })),
+    ...site.whatsapps.map((contact) => ({
+      "@type": "ContactPoint",
+      telephone: `+20${contact.number}`,
+      contactType: "whatsapp",
+      availableLanguage: ["Arabic"],
+    })),
+  ],
 };
 
 export default function RootLayout({ children }) {

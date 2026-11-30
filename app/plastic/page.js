@@ -4,7 +4,7 @@ import { catalog } from "../data/catalog";
 export const metadata = {
   title: "أسعار الأكواب البلاستيكية",
   description:
-    "قائمة أسعار الأكواب البلاستيكية والأغطية والكانزات لعام 2026 بجميع المقاسات والألوان.",
+    "قائمة أسعار الأكواب البلاستيكية والكانزات وأغطية الأكواب الكرتون لعام 2027 بجميع المقاسات.",
 };
 
 export default function PlasticPage() {

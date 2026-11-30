@@ -6,9 +6,9 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#12352d]">
       <img
-        src="/images/cover.webp"
+        src="/logo.webp"
         alt="منتجات التغليف والطباعة"
-        className="absolute inset-0 h-full w-full object-cover opacity-35"
+        className="absolute inset-0 h-full w-full object-contain opacity-35"
         fetchPriority="high"
         width={900}
         height={900}
@@ -20,12 +20,12 @@ export default function Hero() {
           قائمة أسعار الخدمات والمنتجات - {site.year}
         </span>
         <h1 className="max-w-3xl text-4xl font-black leading-[1.3] text-white sm:text-5xl lg:text-6xl">
-          منتجات الأكواب الكرتونية
+          منتجات الأكواب الورقية والبلاستيكية
           <span className="block text-[#e8d9b0]">وحلول تغليف لعلامتك التجارية</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-9 text-white/75">
-          {site.tagline}. أكواب كرتونية وبلاستيكية، أغطية، مناديل، وكل مستلزمات
-          التغليف بأسعار الجملة مع إمكانية الطباعة المخصصة.
+          {site.tagline}. أكواب ورقية وبلاستيكية، بولات، كانزات، أغطية،
+          ومستلزمات تغليف بأسعار الجملة مع إمكانية الطباعة المخصصة.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

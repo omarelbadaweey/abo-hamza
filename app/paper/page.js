@@ -2,9 +2,9 @@ import CategoryPage from "../components/CategoryPage";
 import { catalog } from "../data/catalog";
 
 export const metadata = {
-  title: "أسعار الأكواب الكرتونية",
+  title: "أسعار الأكواب الورقية والبولات",
   description:
-    "قائمة أسعار الأكواب الكرتونية لعام 2026: سادة، طباعة خاصة، طباعة مباشرة، دبل وول سلوفان وتقفيل أولتراسونيك.",
+    "قائمة أسعار الأكواب الورقية وبولات الآيس كريم والشوربة والفشار لعام 2027 بأسعار الكرتونة و10 و25 كرتونة.",
 };
 
 export default function PaperPage() {

@@ -1,7 +1,7 @@
 import { FaWhatsapp } from "react-icons/fa";
 import { requestLink } from "../siteConfig";
 
-const columns = {
+const columnsByKind = {
   paper: [
     ["size", "المقاس"],
     ["price", "سعر الكرتونة"],
@@ -15,8 +15,8 @@ const columns = {
   ],
 };
 
-export default function PriceTable({ rows, kind, title }) {
-  const fields = columns[kind] ?? columns.plastic;
+export default function PriceTable({ rows, kind, title, columns }) {
+  const fields = columns ?? columnsByKind[kind] ?? columnsByKind.plastic;
 
   return (
     <div className="overflow-x-auto">
@@ -54,7 +54,14 @@ export default function PriceTable({ rows, kind, title }) {
                 <a
                   href={requestLink(
                     title,
-                    `${row.size} | ${row.price} | ${row.note || ""}`.trim(),
+                    [
+                      row.size,
+                      ...Object.entries(row)
+                        .filter(([key, value]) => key !== "size" && value)
+                        .map(([, value]) => value),
+                    ]
+                      .filter(Boolean)
+                      .join(" | "),
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

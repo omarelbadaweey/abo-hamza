@@ -3,7 +3,7 @@ import CategoryCard from "./components/CategoryCard";
 import SectionHeading from "./components/SectionHeading";
 import PriceTable from "./components/PriceTable";
 import CTA from "./components/CTA";
-import { catalog } from "./data/catalog";
+import { catalog, generalNotes } from "./data/catalog";
 
 const features = [
   {
@@ -16,7 +16,7 @@ const features = [
   },
   {
     title: "مقاسات متنوعة",
-    text: "من 4 إلى 20 أونصة، مع خيارات دبل وول وأغطية بعدة أشكال وألوان.",
+    text: "من 4 إلى 16 أونصة، وبولات آيس كريم وشوربة وفشار، وأغطية بعدة مقاسات.",
   },
   {
     title: "طلب سريع",
@@ -66,7 +66,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="اقسمنا المنتجات"
             title="كل ما تحتاجه في مكان واحد"
-            description="ثلاثة أقسام واضحة تضم كل منتجاتنا وأسعارها لعام 2026."
+            description="ثلاثة أقسام واضحة تضم كل منتجاتنا وأسعارها لعام 2027."
           />
           <div className="grid gap-6 md:grid-cols-3">
             {Object.values(catalog).map((category) => (
@@ -79,16 +79,38 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <SectionHeading
           eyebrow="عينة من الأسعار"
-          title="أكواب كرتون ابيض سادة"
-          description="أسعار الكرتونة الواحدة بالجنيه المصري. كل الأقسام والأسعار الكاملة متاحة داخل صفحات المنتجات."
+          title="أكواب ورقية"
+          description="أسعار الكرتونة و10 كراتين و25 كرتونة بالجنيه المصري. كل الأقسام والأسعار الكاملة متاحة داخل صفحات المنتجات."
           link={{ href: "/paper", label: "عرض كل الأسعار" }}
         />
         <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm">
           <PriceTable
             rows={catalog.paper.groups[0].tables[0].rows.slice(0, 6)}
+            columns={catalog.paper.groups[0].tables[0].columns}
             kind="paper"
             title={catalog.paper.groups[0].title}
           />
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="مهم"
+            title="ملاحظات الطباعة والطلب"
+            description="كل التفاصيل التي تهمك قبل إرسال الطلب."
+          />
+          <ul className="grid gap-3 rounded-2xl border border-black/5 bg-[#f7f4ec] p-6 sm:grid-cols-2 sm:p-8">
+            {generalNotes.map((note) => (
+              <li
+                key={note}
+                className="flex items-start gap-3 text-sm leading-7 text-[#6c7c72]"
+              >
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c9a227]" />
+                {note}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -73,6 +73,7 @@ export default function ProductGroup({ group }) {
                     rows={table.rows}
                     kind={group.kind}
                     title={group.title}
+                    columns={table.columns}
                   />
                 </div>
               ))}

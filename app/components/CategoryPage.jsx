@@ -1,6 +1,7 @@
 import CTA from "./CTA";
 import ProductGroup from "./ProductGroup";
 import SectionHeading from "./SectionHeading";
+import { site } from "../siteConfig";
 
 export default function CategoryPage({ category }) {
   return (
@@ -16,7 +17,7 @@ export default function CategoryPage({ category }) {
         <div className="absolute inset-0 bg-[#12352d]/70" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <span className="inline-block rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-xs font-bold text-[#e8d9b0]">
-            قائمة الأسعار 2026
+            قائمة الأسعار {site.year}
           </span>
           <h1 className="mt-5 text-3xl font-black text-white sm:text-5xl">
             {category.title}

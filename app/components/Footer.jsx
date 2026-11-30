@@ -4,15 +4,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   FaArrowUp,
-  FaInstagram,
+  FaFacebookF,
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaWhatsapp,
 } from "react-icons/fa";
-import { site, whatsappLink } from "../siteConfig";
+import { site, whatsappLink, whatsappLinks } from "../siteConfig";
 
 const socialIcons = {
-  instagram: FaInstagram,
+  facebook: FaFacebookF,
   whatsapp: FaWhatsapp,
 };
 
@@ -111,30 +111,49 @@ export default function Footer() {
             <ul className="space-y-5 text-white/75">
               <li className="flex items-start gap-3">
                 <FaPhoneAlt aria-hidden="true" className="mt-1 text-[#c9a227]" />
-                <a
-                  href={`tel:${site.phone}`}
-                  dir="ltr"
-                  className="hover:text-[#e8d9b0]"
-                >
-                  {site.phoneDisplay}
-                </a>
+                <span className="flex flex-col gap-1" dir="ltr">
+                  {site.phones.map((phone) => (
+                    <a
+                      key={phone.number}
+                      href={`tel:${phone.number}`}
+                      className="hover:text-[#e8d9b0]"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <FaWhatsapp aria-hidden="true" className="mt-1 text-[#c9a227]" />
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#e8d9b0]"
-                >
-                  {site.contactName} - واتساب
-                </a>
+                <span className="flex flex-col gap-1" dir="ltr">
+                  {whatsappLinks(`استفسار عن منتجات ${site.name}`).map((contact) => (
+                    <a
+                      key={contact.number}
+                      href={contact.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#e8d9b0]"
+                    >
+                      {contact.display}
+                    </a>
+                  ))}
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-[#c9a227]" />
                 <span>{site.address}</span>
               </li>
             </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center gap-4 rounded-2xl border border-[#c9a227]/30 bg-[#c9a227]/10 px-6 py-8 text-center sm:flex-row sm:justify-center sm:text-right">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c9a227]/20 text-xl text-[#e8d9b0]">
+            <FaMapMarkerAlt aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="text-sm font-extrabold text-[#e8d9b0]">العنوان</h3>
+            <p className="mt-1 text-lg font-extrabold text-white">{site.address}</p>
           </div>
         </div>
       </div>
