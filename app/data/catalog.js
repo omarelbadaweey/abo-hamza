@@ -114,7 +114,7 @@ export const catalog = {
             rows: [
               { size: "12 كوب يوشيب بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
               { size: "14 كوب يوشيب بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
-              { size: "16 كوب يوشيب", price: comingSoon, price10: comingSoon, price25: comingSoon },
+              { size: "16 كوب يوشيب", price: egp("2,600"), price10: egp("24,000"), price25: egp("57,500") },
               { size: "250 كوب عصير اليوسف", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
               { size: "250 كوب عصير حكيم", price: egp("920"), price10: egp("7,200"), price25: egp("15,500") },
             ],
@@ -140,6 +140,27 @@ export const catalog = {
               { size: "300 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
               { size: "330 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
               { size: "500 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
+            ],
+          },
+        ],
+        notes: [],
+      },
+      {
+        id: "printed-cups",
+        title: "كوبايات مطبوعة",
+        description: "كوبايات مطبوعة بمقاسات 330 و500، وأقل كمية للطلب 1,000 كوب لكل مقاس.",
+        image: "/images/plastic-can.webp",
+        kind: "plastic",
+        tables: [
+          {
+            columns: [
+              ["size", "المقاس"],
+              ["price", "سعر الكوب"],
+              ["minQty", "أقل كمية في المقاس"],
+            ],
+            rows: [
+              { size: "مقاس 330", price: egp("12"), minQty: "1,000" },
+              { size: "مقاس 500", price: egp("13"), minQty: "1,000" },
             ],
           },
         ],
@@ -173,13 +194,13 @@ export const catalog = {
   extras: {
     id: "extras",
     title: "مستلزمات التغليف",
-    short: "استيكر خشب وبلاستيك وكوستر",
-    description: "استيكر خشب مستورد، استيكر بلاستيك، وكوستر بأسعار الجملة.",
-    image: "/images/sterile.webp",
+    short: "استيلر خشب وبلاستيك وكوستر",
+    description: "استيلر خشب مستورد، استيلر بلاستيك، وكوستر بأسعار الجملة.",
+    image: "/logo.webp",
     groups: [
       {
         id: "wood-sticker",
-        title: "استيكر خشب مستورد",
+        title: "استيلر خشب مستورد",
         description: "كيس وزن كيلو، وأقل كمية للطباعة 10 أكياس.",
         image: "/images/sterile.webp",
         kind: "facts",
@@ -192,7 +213,7 @@ export const catalog = {
       },
       {
         id: "plastic-sticker",
-        title: "استيكر بلاستيك",
+        title: "استيلر بلاستيك",
         description: "كيس، وأقل كمية للطباعة 20 كيس.",
         image: "/images/plastic-plain.webp",
         kind: "facts",

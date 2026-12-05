@@ -6,10 +6,10 @@ export default function ProductGroup({ group }) {
   return (
     <article
       id={group.id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm"
+      className="scroll-mt-24 rounded-2xl border border-black/5 bg-white p-3 shadow-sm md:overflow-hidden md:p-0"
     >
-      <div className="grid gap-0 md:grid-cols-[260px_1fr]">
-        <div className="relative min-h-52 bg-[#e8d9b0]/30 md:min-h-full">
+      <div className="grid gap-3 md:grid-cols-[260px_1fr] md:gap-0">
+        <div className="relative min-h-52 overflow-hidden rounded-xl border border-[#12352d]/10 bg-[#e8d9b0]/30 md:min-h-full md:rounded-none md:border-0">
           <img
             src={group.image}
             alt={group.title}
@@ -20,7 +20,7 @@ export default function ProductGroup({ group }) {
           />
         </div>
 
-        <div className="p-5 sm:p-8">
+        <div className="rounded-xl border border-[#12352d]/10 p-4 sm:p-6 md:rounded-none md:border-0 md:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h3 className="text-xl font-extrabold text-[#12352d] sm:text-2xl">
@@ -67,7 +67,7 @@ export default function ProductGroup({ group }) {
               {group.tables.map((table, index) => (
                 <div
                   key={index}
-                  className="overflow-hidden rounded-xl border border-black/5"
+                  className="overflow-hidden rounded-xl md:border md:border-black/5"
                 >
                   <PriceTable
                     rows={table.rows}

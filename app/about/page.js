@@ -13,7 +13,7 @@ export default function AboutPage() {
     <main>
       <section className="relative overflow-hidden bg-[#12352d] py-20">
         <img
-          src="/images/cover.webp"
+          src="/logo.webp"
           alt="ورشة طباعة وتغليف"
           className="absolute inset-0 h-full w-full object-cover opacity-25"
           width={900}
