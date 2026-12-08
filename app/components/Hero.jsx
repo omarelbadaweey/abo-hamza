@@ -6,9 +6,9 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#12352d]">
       <img
-        src="/logo.webp"
+        src="/logo-white.png"
         alt="منتجات التغليف والطباعة"
-        className="absolute inset-0 h-full w-full object-contain opacity-35"
+        className="absolute inset-0 h-full w-full object-contain opacity-10"
         fetchPriority="high"
         width={900}
         height={900}
@@ -16,9 +16,20 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-l from-[#12352d] via-[#12352d]/90 to-[#12352d]/60" />
 
       <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-5 py-20 sm:px-8 sm:py-28">
-        <span className="mb-6 w-fit rounded-full border border-[#c9a227]/50 bg-[#c9a227]/10 px-4 py-2 text-sm font-bold text-[#e8d9b0]">
-          قائمة أسعار الخدمات والمنتجات - {site.year}
-        </span>
+        <div className="mb-6 flex items-center gap-3">
+          <span className="logo-badge logo-ring flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#c9a227]/70 bg-white/10 p-2 backdrop-blur">
+            <img
+              src="/logo-white.png"
+              alt={`شعار ${site.name}`}
+              className="logo-float h-full w-full object-contain"
+              width={56}
+              height={56}
+            />
+          </span>
+          <span className="rounded-full border border-[#c9a227]/50 bg-[#c9a227]/10 px-4 py-2 text-sm font-bold text-[#e8d9b0]">
+            قائمة أسعار المنتجات - {site.year}
+          </span>
+        </div>
         <h1 className="max-w-3xl text-4xl font-black leading-[1.3] text-white sm:text-5xl lg:text-6xl">
           منتجات الأكواب الورقية والبلاستيكية
           <span className="block text-[#e8d9b0]">وحلول تغليف لعلامتك التجارية</span>

@@ -42,26 +42,60 @@ export const catalog = {
     title: "الأكواب الورقية والبولات",
     short: "أكواب وبولات ورقية بجميع المقاسات",
     description:
-      "من أكواب سادة إلى طباعة خاصة من أول كرتونة، مع بولات آيس كريم وشوربة وفشار.",
+      "أكواب ورقية سادة وطباعة خاصة، وبولات آيس كريم وشوربة وفشار بجميع المقاسات بأسعار 2027.",
     image: "/images/paper-plain.webp",
     groups: [
       {
         id: "paper-cups",
-        title: "أكواب ورقية",
-        description: "من أكواب سادة إلى طباعة خاصة من أول كرتونة.",
+        title: "أكواب ورقية سادة",
+        description: "أكواب ورقية سادة بألوان أبيض وأسود وكرافت بجميع المقاسات.",
         image: "/images/paper-plain.webp",
         kind: "paper",
         tables: [
           {
             columns: tierColumns,
             rows: [
-              { size: "4 كوب", price: egp("950"), price10: egp("7,500"), price25: egp("16,250") },
-              { size: "6.5 كوب", price: egp("1,050"), price10: egp("8,500"), price25: egp("19,000") },
-              { size: "7 كوب", price: egp("1,100"), price10: egp("9,000"), price25: egp("20,000") },
-              { size: "9 كوب", price: egp("1,150"), price10: egp("9,500"), price25: egp("21,250") },
-              { size: "8 كوب", price: egp("1,300"), price10: egp("11,000"), price25: egp("25,000") },
-              { size: "12 كوب", price: egp("1,550"), price10: egp("13,500"), price25: egp("31,250") },
-              { size: "16 كوب", price: egp("1,850"), price10: egp("16,500"), price25: egp("38,750") },
+              { size: "كوب 4 - أبيض", price: egp("450"), price10: egp("4,400"), price25: egp("10,875") },
+              { size: "كوب 4 - أسود", price: egp("410"), price10: egp("4,500"), price25: egp("11,000") },
+              { size: "كوب 4 - كرافت", price: egp("475"), price10: egp("4,650"), price25: egp("11,500") },
+              { size: "كوب 6 - أبيض", price: egp("610"), price10: egp("6,000"), price25: egp("14,875") },
+              { size: "كوب 6 - أسود", price: egp("620"), price10: egp("6,100"), price25: egp("15,000") },
+              { size: "كوب 6 - كرافت", price: egp("635"), price10: egp("6,250"), price25: egp("15,500") },
+              { size: "كوب 7 - أبيض", price: egp("610"), price10: egp("6,000"), price25: egp("14,875") },
+              { size: "كوب 7 - أسود", price: egp("620"), price10: egp("6,100"), price25: egp("15,000") },
+              { size: "كوب 7 - كرافت", price: egp("635"), price10: egp("6,250"), price25: egp("15,500") },
+              { size: "كوب 8 - أبيض", price: egp("835"), price10: egp("8,250"), price25: egp("20,500") },
+              { size: "كوب 8 - أسود", price: egp("845"), price10: egp("8,350"), price25: egp("20,750") },
+              { size: "كوب 8 - كرافت", price: egp("850"), price10: egp("8,400"), price25: egp("20,750") },
+              { size: "كوب 9 - أبيض", price: egp("685"), price10: egp("6,750"), price25: egp("16,750") },
+              { size: "كوب 12 - أبيض", price: egp("1,120"), price10: egp("11,000"), price25: egp("25,000") },
+              { size: "كوب 12 - أسود", price: egp("1,160"), price10: egp("11,500"), price25: egp("28,500") },
+              { size: "كوب 12 - كرافت", price: egp("1,160"), price10: egp("11,500"), price25: egp("28,500") },
+            ],
+          },
+        ],
+        notes: [
+          "تجهيز الطباعة مرة واحدة فقط بتكلفة ثابتة: لون واحد 1,500 ج.م، لونين 3,000 ج.م.",
+          "متاح الطباعة من أول كرتونة.",
+        ],
+      },
+      {
+        id: "paper-printed",
+        title: "أكواب ورقية طباعة خاصة",
+        description: "أكواب ورقية بطباعة خاصة من أول كرتونة بجميع المقاسات.",
+        image: "/images/paper-special.webp",
+        kind: "paper",
+        tables: [
+          {
+            columns: tierColumns,
+            rows: [
+              { size: "كوب 4", price: egp("950"), price10: egp("7,500"), price25: egp("16,250") },
+              { size: "كوب 6.5", price: egp("1,050"), price10: egp("8,500"), price25: egp("19,000") },
+              { size: "كوب 7", price: egp("1,100"), price10: egp("9,000"), price25: egp("20,000") },
+              { size: "كوب 8", price: egp("1,300"), price10: egp("11,000"), price25: egp("25,000") },
+              { size: "كوب 9", price: egp("1,150"), price10: egp("9,500"), price25: egp("21,250") },
+              { size: "كوب 12", price: egp("1,550"), price10: egp("13,500"), price25: egp("31,250") },
+              { size: "كوب 16", price: egp("1,850"), price10: egp("16,500"), price25: egp("38,750") },
             ],
           },
         ],
@@ -80,11 +114,11 @@ export const catalog = {
           {
             columns: tierColumns,
             rows: [
-              { size: "1 بولة آيس كريم", price: egp("1,050"), price10: egp("8,500"), price25: egp("18,750") },
-              { size: "2 بولة آيس كريم", price: egp("1,350"), price10: egp("11,500"), price25: egp("26,250") },
-              { size: "3 بولة آيس كريم", price: egp("1,550"), price10: egp("13,500"), price25: egp("31,250") },
-              { size: "390 شوربة", price: egp("1,800"), price10: egp("16,000"), price25: egp("37,500") },
-              { size: "520 شوربة", price: egp("1,900"), price10: egp("17,000"), price25: egp("40,000") },
+              { size: "كوب آيس كريم (بولة 1)", price: egp("1,050"), price10: egp("8,500"), price25: egp("18,750") },
+              { size: "كوب آيس كريم (بولة 2)", price: egp("1,350"), price10: egp("11,500"), price25: egp("26,250") },
+              { size: "كوب آيس كريم (بولة 3)", price: egp("1,550"), price10: egp("13,500"), price25: egp("31,250") },
+              { size: "شوربة 390", price: egp("1,800"), price10: egp("16,000"), price25: egp("37,500") },
+              { size: "شوربة 520", price: egp("1,900"), price10: egp("17,000"), price25: egp("40,000") },
               { size: "فشار", price: egp("2,350"), price10: egp("21,500"), price25: egp("51,250") },
             ],
           },
@@ -99,7 +133,7 @@ export const catalog = {
     title: "الأكواب والكانزات البلاستيكية",
     short: "أكواب كانزات وأغطية بلاستيك",
     description:
-      "أكواب بلاستيك بالغطاء، كانزات، وأغطية للأكواب الكرتون بجميع المقاسات.",
+      "أكواب بلاستيك بالغطاء، كانزات، وأغطية للأكواب الكرتون بجميع المقاسات بأسعار 2027.",
     image: "/images/plastic-plain.webp",
     groups: [
       {
@@ -112,11 +146,11 @@ export const catalog = {
           {
             columns: tierColumns,
             rows: [
-              { size: "12 كوب يوشيب بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
-              { size: "14 كوب يوشيب بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
-              { size: "16 كوب يوشيب", price: egp("2,600"), price10: egp("24,000"), price25: egp("57,500") },
-              { size: "250 كوب عصير اليوسف", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
-              { size: "250 كوب عصير حكيم", price: egp("920"), price10: egp("7,200"), price25: egp("15,500") },
+              { size: "كوب يوشيب 12 بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
+              { size: "كوب يوشيب 14 بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
+              { size: "كوب يوشيب 16", price: egp("2,600"), price10: egp("24,000"), price25: egp("57,500") },
+              { size: "كوب عصير اليوسف 250", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
+              { size: "كوب عصير حكيم 250", price: egp("920"), price10: egp("7,200"), price25: egp("15,500") },
             ],
           },
         ],
@@ -125,46 +159,24 @@ export const catalog = {
       {
         id: "cans",
         title: "كانزات",
-        description: "كانزات بلاستيك بجميع الأحجام، الأسعار قريبًا.",
+        description: "كانزات بلاستيك بجميع المقاسات، وأقل كمية للطلب 1,000 قطعة في المقاس.",
         image: "/images/plastic-can.webp",
         kind: "plastic",
         tables: [
           {
             columns: [
               ["size", "الصنف"],
-              ["p500", "500 عدد"],
-              ["p1000", "1000 عدد"],
-              ["p10000", "10000 عدد"],
+              ["price", "سعر الوحدة"],
+              ["minQty", "أقل كمية"],
             ],
             rows: [
-              { size: "300 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
-              { size: "330 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
-              { size: "500 كانز", p500: comingSoon, p1000: comingSoon, p10000: comingSoon },
+              { size: "كانز 300", price: egp("12"), minQty: "1,000" },
+              { size: "كانز 330", price: egp("12"), minQty: "1,000" },
+              { size: "كانز 500", price: egp("13"), minQty: "1,000" },
             ],
           },
         ],
-        notes: [],
-      },
-      {
-        id: "printed-cups",
-        title: "كوبايات مطبوعة",
-        description: "كوبايات مطبوعة بمقاسات 330 و500، وأقل كمية للطلب 1,000 كوب لكل مقاس.",
-        image: "/images/plastic-can.webp",
-        kind: "plastic",
-        tables: [
-          {
-            columns: [
-              ["size", "المقاس"],
-              ["price", "سعر الكوب"],
-              ["minQty", "أقل كمية في المقاس"],
-            ],
-            rows: [
-              { size: "مقاس 330", price: egp("12"), minQty: "1,000" },
-              { size: "مقاس 500", price: egp("13"), minQty: "1,000" },
-            ],
-          },
-        ],
-        notes: [],
+        notes: ["أقل كمية في المقاس 1,000 قطعة."],
       },
       {
         id: "lids",
@@ -180,9 +192,9 @@ export const catalog = {
               ["price", "السعر"],
             ],
             rows: [
-              { size: "غطاء 4", count: "2,000", price: egp("900") },
-              { size: "غطاء 8", count: "720", price: egp("1,000") },
-              { size: "غطاء 12", count: "800", price: egp("1,000") },
+              { size: "غطاء بلاستيك مقاس 4", count: "2,000", price: egp("900") },
+              { size: "غطاء بلاستيك مقاس 8", count: "1,000", price: egp("720") },
+              { size: "غطاء بلاستيك مقاس 12", count: "1,000", price: egp("800") },
             ],
           },
         ],
@@ -196,7 +208,7 @@ export const catalog = {
     title: "مستلزمات التغليف",
     short: "استيلر خشب وبلاستيك وكوستر",
     description: "استيلر خشب مستورد، استيلر بلاستيك، وكوستر بأسعار الجملة.",
-    image: "/logo.webp",
+    image: "/images/sterile.webp",
     groups: [
       {
         id: "wood-sticker",
@@ -237,7 +249,6 @@ export const catalog = {
         ],
         notes: [],
       },
-      printingSetup("extras"),
     ],
   },
 };

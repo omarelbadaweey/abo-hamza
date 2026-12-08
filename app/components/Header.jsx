@@ -17,22 +17,27 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 bg-[#f7f4ec]/95 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label={site.name}>
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
+        <Link
+          href="/"
+          className="logo-link group flex items-center gap-3"
+          aria-label={`${site.name} - ${site.nameEn}`}
+        >
+          <span className="logo-badge logo-ring flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-[#c9a227]/70 bg-[#12352d] p-2 sm:h-14 sm:w-14">
             <img
-              src="/logo.webp"
+              src="/logo-white.png"
               alt={`شعار ${site.name}`}
-              className="h-full w-full object-contain"
-              width={44}
-              height={44}
+              className="logo-float h-full w-full object-contain"
+              width={56}
+              height={56}
+              fetchPriority="high"
             />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-lg font-extrabold text-[#12352d] sm:text-xl">
               {site.name}
             </span>
-            <span className="hidden text-[11px] font-medium tracking-wide text-[#6c7c72] sm:block">
-              حلول تغليف عصرية
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a6f1d] sm:text-[11px]">
+              {site.nameEn}
             </span>
           </span>
         </Link>

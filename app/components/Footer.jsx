@@ -52,18 +52,20 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-13 w-13 items-center justify-center rounded-xl bg-white p-1.5">
+              <span className="logo-badge logo-ring flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-[#c9a227]/70 bg-white/10 p-2">
                 <img
-                  src="/logo.webp"
+                  src="/logo-white.png"
                   alt={`شعار ${site.name}`}
-                  className="h-full w-full object-contain"
-                  width={52}
-                  height={52}
+                  className="logo-float h-full w-full object-contain"
+                  width={56}
+                  height={56}
                 />
               </span>
               <div>
                 <h2 className="text-2xl font-extrabold">{site.name}</h2>
-                <p className="text-sm text-white/60">{site.tagline}</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e8d9b0]/80">
+                  {site.nameEn}
+                </p>
               </div>
             </div>
             <p className="max-w-lg leading-8 text-white/75">

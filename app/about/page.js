@@ -13,14 +13,25 @@ export default function AboutPage() {
     <main>
       <section className="relative overflow-hidden bg-[#12352d] py-20">
         <img
-          src="/logo.webp"
+          src="/logo-white.png"
           alt="ورشة طباعة وتغليف"
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          className="absolute inset-0 h-full w-full object-contain opacity-10"
           width={900}
           height={900}
         />
         <div className="absolute inset-0 bg-[#12352d]/70" />
         <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <div className="mb-6 flex justify-center">
+            <span className="logo-badge logo-ring flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[#c9a227]/70 bg-white/10 p-2.5 backdrop-blur">
+              <img
+                src="/logo-white.png"
+                alt={`شعار ${site.name}`}
+                className="logo-float h-full w-full object-contain"
+                width={64}
+                height={64}
+              />
+            </span>
+          </div>
           <span className="inline-block rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-xs font-bold text-[#e8d9b0]">
             شكراً لثقتكم بنا
           </span>

@@ -16,9 +16,20 @@ export default function CategoryPage({ category }) {
         />
         <div className="absolute inset-0 bg-[#12352d]/70" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <span className="inline-block rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-xs font-bold text-[#e8d9b0]">
-            قائمة الأسعار {site.year}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="logo-badge logo-ring flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-[#c9a227]/70 bg-white/10 p-2 backdrop-blur">
+              <img
+                src="/logo-white.png"
+                alt={`شعار ${site.name}`}
+                className="logo-float h-full w-full object-contain"
+                width={48}
+                height={48}
+              />
+            </span>
+            <span className="inline-block rounded-full border border-[#c9a227]/50 px-4 py-1.5 text-xs font-bold text-[#e8d9b0]">
+              قائمة الأسعار {site.year}
+            </span>
+          </div>
           <h1 className="mt-5 text-3xl font-black text-white sm:text-5xl">
             {category.title}
           </h1>
