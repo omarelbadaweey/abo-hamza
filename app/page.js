@@ -4,7 +4,8 @@ import SectionHeading from "./components/SectionHeading";
 import PriceTable from "./components/PriceTable";
 import CTA from "./components/CTA";
 import { catalog, generalNotes } from "./data/catalog";
-
+import Link from "next/link";
+import { site } from "../app/siteConfig"; // عدّل المسار حسب مكان
 const features = [
   {
     title: "جودة طباعة عالية",
@@ -35,7 +36,7 @@ export default function Home() {
     <main>
       <Hero />
 
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+      {/* <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <SectionHeading
           eyebrow="لماذا أبو حمزة"
           title="تغليف يليق بعلامتك التجارية"
@@ -59,8 +60,26 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
 
+<section className="w-full px-4 py-10 sm:px-8">
+  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+    {site.navigation.map((item) => (
+      <Link
+        key={item.href}
+        href={item.href}
+        className="group flex items-center justify-between rounded-2xl border border-black/5 bg-[#12352df2] p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#c9a227]/60 hover:bg-[#12352d] sm:p-6 hover:shadow-lg"
+      >
+        <span className="text-base font-extrabold  transition-colors text-white sm:text-lg">
+          {item.label}
+        </span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg  text-sm font-black text-[#8a6f1d] transition-colors bg-[#c9a327e1] group-hover:text-[#12352d] sm:h-10 sm:w-10">
+          ←
+        </span>
+      </Link>
+    ))}
+  </div>
+</section>
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
