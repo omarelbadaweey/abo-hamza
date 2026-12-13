@@ -49,7 +49,7 @@ export const catalog = {
         id: "paper-cups",
         title: "أكواب ورقية سادة",
         description: "أكواب ورقية سادة بمقاسات وألوان مختلفة وأسعار الكرتونة والكراتين.",
-        image: "/images/paper-plain.webp",
+        image: "/images/image.png",
         kind: "paper",
         tables: [
           {
@@ -78,11 +78,12 @@ export const catalog = {
           "متاح الطباعة من أول كرتونة.",
         ],
       },
+      
       {
         id: "paper-printed",
         title: "أكواب ورقية طباعة خاصة",
         description: "أكواب ورقية مطبوعة بشعارك مع أقل الكميات وأسعار الكراتين.",
-        image: "/images/paper-special.webp",
+        image: "/images/paper-plain.webp",
         kind: "paper",
         tables: [
           {
@@ -123,6 +124,29 @@ export const catalog = {
         ],
         notes: ["متاح الطباعة من أول كرتونة."],
       },
+
+            {
+        id: "paper-lids",
+        title: "غطاء بلاستيك للأكواب الكرتون",
+        description: "أغطية بلاستيك للأكواب الورقية بعدد الكرتونة وسعرها.",
+        image: "/images/lid-normal.webp",
+        kind: "plastic",
+        tables: [
+          {
+            columns: [
+              ["size", "المقاس"],
+              ["count", "العدد"],
+              ["price", "السعر"],
+            ],
+            rows: [
+              { size: "غطاء بلاستيك مقاس 4", count: "2,000", price: egp("920") },
+              { size: "غطاء بلاستيك مقاس 8", count: "1,000", price: egp("740") },
+              { size: "غطاء بلاستيك مقاس 12", count: "1,000", price: egp("820") },
+            ],
+          },
+        ],
+        notes: ["في حال طلب اللون الأبيض السعر يزيد 10 جنيه."],
+      },
       printingSetup("paper"),
     ],
   },
@@ -144,9 +168,9 @@ export const catalog = {
           {
             columns: tierColumns,
             rows: [
-              { size: "كوب يوشي 12 بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
-              { size: "كوب يوشي 14 بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
-              { size: "كوب يوشي 16", price: egp("2,600"), price10: egp("24,000"), price25: egp("57,500") },
+              { size: "كوب يوشيب 12 بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
+              { size: "كوب يوشيب 14 بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
+              { size: "كوب يوشيب 16", price: egp("2,600"), price10: egp("24,000"), price25: egp("57,500") },
               { size: "كوب عصير 250 اليوسفي", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
               { size: "كوب عصير 250 حكيم", price: egp("920"), price10: egp("7,200"), price25: egp("15,500") },
             ],
@@ -175,28 +199,6 @@ export const catalog = {
           },
         ],
         notes: ["أقل كمية 1,000 في المقاس."],
-      },
-      {
-        id: "paper-lids",
-        title: "غطاء بلاستيك للأكواب الكرتون",
-        description: "أغطية بلاستيك للأكواب الورقية بعدد الكرتونة وسعرها.",
-        image: "/images/lid-normal.webp",
-        kind: "plastic",
-        tables: [
-          {
-            columns: [
-              ["size", "المقاس"],
-              ["count", "العدد"],
-              ["price", "السعر"],
-            ],
-            rows: [
-              { size: "غطاء بلاستيك مقاس 4", count: "2,000", price: egp("900") },
-              { size: "غطاء بلاستيك مقاس 8", count: "1,000", price: egp("720") },
-              { size: "غطاء بلاستيك مقاس 12", count: "1,000", price: egp("800") },
-            ],
-          },
-        ],
-        notes: ["في حال طلب اللون الأبيض السعر يزيد 10 جنيه."],
       },
       printingSetup("plastic"),
     ],
