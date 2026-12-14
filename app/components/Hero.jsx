@@ -31,8 +31,8 @@ export default function Hero() {
           </span>
         </div>
         <h1 className="max-w-3xl text-4xl font-black leading-[1.3] text-white sm:text-5xl lg:text-6xl">
-          منتجات الأكواب الورقية والبلاستيكية
-          <span className="block text-[#e8d9b0]">وحلول تغليف لعلامتك التجارية</span>
+         شركة ابو حمزه بلاست
+          <span className="block text-[#e8d9b0] text-2xl"> لتصنيع وطباعة الاكواب الورقيه والبلاستيكيه وجميع مواد التعبئة والتغليف</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-9 text-white/75">
           {site.tagline}. أكواب ورقية وبلاستيكية، بولات، كانزات، أغطية،
