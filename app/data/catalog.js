@@ -25,13 +25,13 @@ export const generalNotes = [
 const printingSetup = (category) => ({
   id: `${category}-printing`,
   title: "تجهيز الطباعة",
-  description: "تكلفة تجهيز السِر تُدفع مرة واحدة وتُستخدم لطلبات الطباعة من أول كرتونة.",
+  description: "تكلفة تجهيز السيرل تُدفع مرة واحدة وتُستخدم لطلبات الطباعة من أول كرتونة.",
   image: "/images/paper-plain.webp",
   kind: "facts",
   items: [
     { label: "لون واحد", value: egp("1,500"), meta: "مرة واحدة فقط" },
     { label: "لونين", value: egp("3,000"), meta: "مرة واحدة فقط" },
-    { label: "الطباعة بلونين في الكرتونة", value: "+100 ج.م", meta: "عن اللون الواحد" },
+    { label: "الطباعة بلونين في الكرتونة", value: "+250 ج.م", meta: "عن اللون الواحد" },
   ],
   notes: [],
 });
@@ -139,9 +139,9 @@ export const catalog = {
               ["price", "السعر"],
             ],
             rows: [
-              { size: "غطاء بلاستيك مقاس 4", count: "2,000", price: egp("920") },
-              { size: "غطاء بلاستيك مقاس 8", count: "1,000", price: egp("740") },
-              { size: "غطاء بلاستيك مقاس 12", count: "1,000", price: egp("820") },
+              { size: "غطاء بلاستيك مقاس 4", count: "2,000", price: egp("1000") },
+              { size: "غطاء بلاستيك مقاس 8", count: "1,000", price: egp("800") },
+              { size: "غطاء بلاستيك مقاس 12", count: "1,000", price: egp("900") },
             ],
           },
         ],
@@ -150,6 +150,7 @@ export const catalog = {
       printingSetup("paper"),
     ],
   },
+
   plastic: {
     id: "plastic",
     title: "الأكواب والمنتجات البلاستيكية",
@@ -171,7 +172,7 @@ export const catalog = {
               { size: "كوب يوشيب 12 بالغطاء", price: egp("2,400"), price10: egp("22,000"), price25: egp("52,500") },
               { size: "كوب يوشيب 14 بالغطاء", price: egp("2,600"), price10: egp("24,500"), price25: egp("58,750") },
               { size: "كوب يوشيب 16", price: egp("2,600"), price10: egp("24,000"), price25: egp("57,500") },
-              { size: "كوب عصير 250 اليوسفي", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
+              { size: "كوب عصير 250 اليوسف", price: egp("850"), price10: egp("6,500"), price25: egp("13,750") },
               { size: "كوب عصير 250 حكيم", price: egp("920"), price10: egp("7,200"), price25: egp("15,500") },
             ],
           },
@@ -203,6 +204,52 @@ export const catalog = {
       printingSetup("plastic"),
     ],
   },
+  
+  plastic_cope: {
+    id: "plastic_cope",
+    title: "عبوات بلاستيك متنوعه",
+    short: "عبوات بلاستيك متنوعة من أكواب وكنازات وأغطية",
+    description:
+      "عبوات بلاستيك متنوعة من أكواب وكنازات وأغطية بلاستيك بمقاسات مختلفة وأسعار 2027.",
+    image: "/images/plastic-cope2.png",
+    groups: [
+      {
+        id: "plastic-cups",
+        title: " علبه شوربه شفاف",
+        description: "علبه شوربه شفاف بمقاسات مختلفة مع أسعار الكرتونه والكراتين.",
+        image: "/images/plastic-cope1.png",
+        kind: "plastic",
+        tables: [
+          {
+            columns: tierColumns,
+            rows: [
+              { size: "علبه شوربه 500", price: egp("900"),  },
+            ],
+          },
+        ],
+        notes: ["متاح طباعة أي نوع كوب عصير ، عادي أو تورنيدو ، ومتاح الطباعة من أول كرتونة."],
+      },
+      {
+        id: "plastic-cups",
+        title: " علبه شوربه اسود",
+        description: "علبه شوربه اسود بمقاسات مختلفة مع أسعار الكرتونه والكراتين.",
+        image: "/images/plastic-cope2.png",
+        kind: "plastic",
+        tables: [
+          {
+            columns: tierColumns,
+            rows: [
+              { size: "علبه شوربه 500", price: egp("875"),  },
+            ],
+          },
+        ],
+        notes: ["متاح طباعه اى نوع عله شوربه ، عادى او تورنيدو ، ومتاح الطباعة من اول كرتونه."],
+      },
+
+      // printingSetup("plastic"),
+    ],
+  },
+
   extras: {
     id: "extras",
     title: "مستلزمات التغليف",

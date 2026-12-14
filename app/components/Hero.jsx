@@ -61,7 +61,7 @@ export default function Hero() {
           {[
             ["+50", "منتج ومن مقاس"],
             ["جودة", "طباعة وخامات"],
-            ["جملة", "أسعار تنافسية"],
+            ["جملة", "متوفر  مواد التعبئه والتغليف بسعر الجمله"],
           ].map(([value, label]) => (
             <div key={label}>
               <div className="text-xl font-extrabold text-[#e8d9b0] sm:text-2xl">

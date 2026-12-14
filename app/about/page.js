@@ -36,9 +36,9 @@ export default function AboutPage() {
             شكراً لثقتكم بنا
           </span>
           <h1 className="mt-6 text-4xl font-black text-white sm:text-5xl">
-            {site.name} لحلول التغليف
+         شركة ابو حمزه بلاست
           </h1>
-          <p className="mt-6 text-lg leading-9 text-white/75">{site.message}</p>
+          <p className="mt-6 text-lg leading-9 text-white/75">لتصنيع وطباعة الاكواب الورقيه والبلاستيكيه وجميع مواد التعبئة والتغليف</p>
         </div>
       </section>
 

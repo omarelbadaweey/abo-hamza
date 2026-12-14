@@ -13,8 +13,8 @@ export const site = {
     { number: "01285959134", display: "012 859 59 134" },
     { number: "01500037304", display: "015 000 37 304" },
   ],
-  whatsapp: "201285959134",
-  whatsappDisplay: "012 859 59 134",
+  whatsapp: "201500037304",
+  whatsappDisplay: "015 000 37 304",
   whatsapps: [
     { number: "201285959134", display: "012 859 59 134" },
     { number: "201500037304", display: "015 000 37 304" },
@@ -33,6 +33,7 @@ export const site = {
     { label: "الرئيسية", href: "/" },
     { label: "الأكواب الكرتونية", href: "/paper" },
     { label: "الأكواب البلاستيكية", href: "/plastic" },
+    { label: "عبوات بلاستيك متنوعة", href: "/plastic-cope" },
     { label: "مستلزمات التغليف", href: "/extras" },
     { label: "من نحن", href: "/about" },
     { label: "تواصل معنا", href: "/contact" },
