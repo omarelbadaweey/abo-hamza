@@ -243,7 +243,7 @@ export const catalog = {
             ],
           },
         ],
-        notes: ["متاح طباعه اى نوع عله شوربه ، عادى او تورنيدو ، ومتاح الطباعة من اول كرتونه."],
+        notes: ["متاح طباعه اى نوع علبه شوربه ، عادى او تورنيدو ، ومتاح الطباعة من اول كرتونه."],
       },
 
       // printingSetup("plastic"),
@@ -253,13 +253,13 @@ export const catalog = {
   extras: {
     id: "extras",
     title: "مستلزمات التغليف",
-    short: "استيكر وملحقات التغليف",
-    description: "استيكر خشب وبلاستيك وكوستر ومستلزمات تغليف إضافية.",
+    short: "استيلر وملحقات التغليف",
+    description: "استيلر خشب وبلاستيك وكوستر ومستلزمات تغليف إضافية.",
     image: "/images/sterile.webp",
     groups: [
       {
         id: "wood-sticker",
-        title: "ستيكر خشب مستورد",
+        title: "ستيلر خشب مستورد",
         description: "كيس وزن كيلو، أقل كمية للطباعة 10 أكياس.",
         image: "/images/sterile.webp",
         kind: "facts",
@@ -272,7 +272,7 @@ export const catalog = {
       },
       {
         id: "plastic-sticker",
-        title: "ستيكر بلاستيك",
+        title: "ستيلر بلاستيك",
         description: "أقل كمية للطباعة 20 كيس.",
         image: "/images/plastic-plain.webp",
         kind: "facts",
